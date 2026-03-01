@@ -1,6 +1,7 @@
 import { firebaseAuth, firebaseFirestore } from '@/firebase/firebase';
 import { secureDelete, secureGet, secureSet } from '@/lib/secureStorage';
 import type { ProfileUser } from '@/store/useProfileStore';
+import auth from '@react-native-firebase/auth';
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
@@ -97,6 +98,38 @@ export const registerUser = async (email: string, password: string): Promise<Pro
     console.error('Registration error:', error);
     throw error;
   }
+};
+
+/**
+ * Вхід або реєстрація через Google (Firebase + Firestore).
+ * Якщо користувач новий — створює документ у Firestore; якщо існує — повертає профіль.
+ */
+export const signInWithGoogle = async (idToken: string): Promise<ProfileUser> => {
+  const googleCredential = auth.GoogleAuthProvider.credential(idToken);
+  const userCredential = await firebaseAuth.signInWithCredential(googleCredential);
+  const user = userCredential.user;
+
+  const userDoc = await getDoc(doc(firebaseFirestore, 'users', user.uid));
+  const data = userDoc.exists() ? userDoc.data() : null;
+
+  if (!userDoc.exists()) {
+    const displayName =
+      user.displayName ?? user.email?.split('@')[0] ?? 'User';
+    const profile: ProfileUser = toProfileUser(user.uid, user.email ?? null, {
+      displayName,
+      location: null,
+      locationSecond: null,
+      locationThird: null,
+      role: 'user',
+    });
+    await setDoc(doc(firebaseFirestore, 'users', user.uid), {
+      ...profile,
+      createdAt: serverTimestamp(),
+    });
+    return profile;
+  }
+
+  return toProfileUser(user.uid, user.email ?? null, data);
 };
 
 export const logoutUser = async () => {

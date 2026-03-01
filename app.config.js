@@ -10,7 +10,6 @@ export default {
     icon: './assets/images/icon.png',
     scheme: 'weather-app',
     userInterfaceStyle: 'automatic',
-
     splash: {
       image: './assets/images/splash-icon.png',
       resizeMode: 'contain',
@@ -54,7 +53,8 @@ export default {
       [
         'expo-location',
         {
-          locationWhenInUsePermission: 'Allow Weather App to use your location for weather by city.',
+          locationWhenInUsePermission:
+            'Allow Weather App to use your location for weather by city.',
           locationAlwaysAndWhenInUsePermission:
             'Allow Weather App to use your location for weather by city.',
         },
@@ -62,17 +62,17 @@ export default {
       '@react-native-firebase/app',
       '@react-native-firebase/auth',
       '@react-native-firebase/messaging',
-      '@react-native-firebase/firestore',
     ],
 
     experiments: {
       typedRoutes: true,
     },
 
+    // Для EAS Build: ключ з EAS Env (eas env:create --name WEATHER_API_KEY --value "ваш_ключ" --environment preview --visibility secret)
     extra: {
       apiKey: process.env.WEATHER_API_KEY,
       eas: {
-        projectId: '',
+        projectId: '27e2a73e-71cd-4325-a694-69f099e591a9',
       },
     },
   },
