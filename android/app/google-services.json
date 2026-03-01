@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "282932538780",
+    "project_id": "weatherapp-c3e88",
+    "storage_bucket": "weatherapp-c3e88.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:282932538780:android:ac6844955c5d79733a2c59",
+        "android_client_info": {
+          "package_name": "com.vova.weather"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "282932538780-3dumnv51tkgf1mloh3g2f5kgcdllodr9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDaHYvNLig_3MNc3PNu62RW0D8a57yxqgc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "282932538780-3dumnv51tkgf1mloh3g2f5kgcdllodr9.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "282932538780-io0ir40adp6j1tdjjc93ajvu7c5hlcep.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.vova.weather-app"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
